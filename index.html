@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="The Last Evidence — interaktif noir dedektiflik ve gizem çözme oyunu.">
+  <title>The Last Evidence | Case Files</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-home><span class="brand-mark">LE</span><span>THE LAST <b>EVIDENCE</b><small>PRIVATE INVESTIGATION BUREAU</small></span></a>
+    <div class="top-right"><span class="status-dot"></span><span>ARCHIVE ONLINE</span><button class="sound-toggle" id="soundToggle" aria-label="Ambiyans bilgisi">NOIR MODE</button></div>
+  </header>
+
+  <main id="app">
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>01</span> &nbsp; CASE ARCHIVE / 2026</p>
+          <h1>Every secret<br>leaves a <em>trace.</em></h1>
+          <p class="hero-text">Gerçek, her zaman en karanlık yerde saklanmaz. Bazen herkesin gözünün önündedir. Dosyaları aç, ifadeleri karşılaştır ve parçaları birleştir.</p>
+          <div class="hero-actions"><button class="btn btn-primary" id="openFirst">DOSYALARI İNCELE <span>↗</span></button><span class="micro">3 VAKA&nbsp; / &nbsp;1 DEDEKTİF&nbsp; / &nbsp;SIFIR TESADÜF</span></div>
+        </div>
+        <div class="hero-image-wrap"><img src="mansion.jpg" alt="Yağmurlu gecede eski malikâne"><div class="image-stamp">CONFIDENTIAL<br><b>CASE DIVISION</b></div><div class="hero-caption">BLACKWOOD ESTATE · 23:47 PM</div></div>
+      </div>
+      <div class="section-head"><div><p class="eyebrow">THE ARCHIVE</p><h2>Açık dosyalar</h2></div><span class="section-count">03 / 03</span></div>
+      <div class="case-grid" id="caseGrid"></div>
+      <div class="bottom-note"><span>✳</span> Dikkatli ol. Herkes bir şey saklıyor; ama herkes katil değil.</div>
+    </section>
+
+    <section id="caseView" class="view">
+      <div class="case-topline"><button class="back-link" data-home>← ARŞİVE DÖN</button><span class="eyebrow" id="caseRef">CASE FILE / 001</span><span class="file-status">● INVESTIGATION OPEN</span></div>
+      <div class="case-heading">
+        <div><p class="eyebrow" id="caseLocation">BLACKWOOD ESTATE · ENGLAND</p><h1 id="caseTitle">The Blackwood<br><em>Silence</em></h1><p id="caseIntro" class="case-intro"></p></div>
+        <div class="case-meta"><div><small>VICTIM</small><b id="victimName"></b></div><div><small>DATE</small><b id="caseDate"></b></div><div><small>STATUS</small><b>UNSOLVED</b></div></div>
+      </div>
+      <nav class="tabs" aria-label="Dosya bölümleri">
+        <button class="tab active" data-tab="overview">DOSYA ÖZETİ</button><button class="tab" data-tab="evidence">KANITLAR <span id="evidenceCount">0/0</span></button><button class="tab" data-tab="suspects">ŞÜPHELİLER</button><button class="tab" data-tab="interviews">İFADELER</button><button class="tab" data-tab="notes">DEDEKTİF NOTLARI</button>
+      </nav>
+      <div class="tab-content" id="tabContent"></div>
+    </section>
+
+    <section id="resultView" class="view">
+      <div class="result-card"><p class="eyebrow">CASE CLOSED</p><div class="result-symbol">✳</div><h1 id="resultTitle">Dosya kapatıldı.</h1><p id="resultText"></p><div class="result-actions"><button class="btn btn-primary" id="revealBtn">ÇÖZÜMÜ GÖR</button><button class="btn btn-quiet" data-home>ARŞİVE DÖN</button></div><div id="solutionBox" class="solution-box hidden"></div></div>
+    </section>
+  </main>
+
+  <footer><span>THE LAST EVIDENCE</span><span>FICTIONAL CASES · INTERACTIVE MYSTERY</span><span>EST. 2026</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
